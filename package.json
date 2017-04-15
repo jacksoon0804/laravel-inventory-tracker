@@ -1,0 +1,18 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build && cp resources/svg/logo-mark.svg dist/favicon.svg",
+        "dev": "vite build --watch"
+    },
+    "devDependencies": {
+        "tailwindcss": "^4.3.0",
+        "vite": "^6.0"
+    },
+    "dependencies": {
+        "@fontsource-variable/geist": "^5.2.8",
+        "@tailwindcss/vite": "^4.3.0",
+        "apexcharts": "^3.45",
+        "web-vitals": "^4.2.4"
+    }
+}
