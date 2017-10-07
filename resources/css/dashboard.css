@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+/* Class-based dark mode — replaces darkMode: 'class' from tailwind.config.js */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Theme tokens ─────────────────────────────────────────────────────────── */
+/* Replaces theme.extend.colors, theme.extend.fontFamily, theme.extend.fontSize,
+   and theme.extend.letterSpacing from tailwind.config.js (v3).
+   Tailwind 4 supports OKLCH natively — no <alpha-value> placeholder needed. */
+@theme {
+    /* Base surface colors */
+    --color-paper:  oklch(99.2% 0.003 17);
+    --color-canvas: oklch(97.8% 0.005 17);
+
+    /* Tinted-neutral scale (replaces zinc entirely — rose tint at low chroma) */
+    --color-ink-50:  oklch(98% 0.003 17);
+    --color-ink-100: oklch(95% 0.005 17);
+    --color-ink-200: oklch(90% 0.007 17);
+    --color-ink-300: oklch(80% 0.008 17);
+    --color-ink-400: oklch(65% 0.010 17);
+    --color-ink-500: oklch(52% 0.012 17);
+    --color-ink-600: oklch(42% 0.012 17);
+    --color-ink-700: oklch(35% 0.014 17);
+    --color-ink-800: oklch(26% 0.012 17);
+    --color-ink-900: oklch(18% 0.010 17);
+    --color-ink-950: oklch(13% 0.008 17);
+
+    /* Rose accent scale — primary brand color */
+    --color-accent-50:  oklch(97% 0.018 12);
+    --color-accent-100: oklch(94% 0.040 12);
+    --color-accent-200: oklch(88% 0.075 12);
+    --color-accent-300: oklch(80% 0.120 12);
+    --color-accent-400: oklch(72% 0.180 12);
+    --color-accent-500: oklch(64% 0.220 12);
+    --color-accent-600: oklch(57% 0.240 12);
+    --color-accent-700: oklch(50% 0.220 12);
+    --color-accent-800: oklch(40% 0.180 12);
+    --color-accent-900: oklch(30% 0.150 12);
+    --color-accent-950: oklch(20% 0.100 12);
+
+    /* Flux semantic accent tokens — without these Flux defaults to zinc,
+       so flux:link / flux:button variant=primary etc. render in gray. */
+    --color-accent:            var(--color-accent-500);
+    --color-accent-content:    var(--color-accent-600);
+    --color-accent-foreground: oklch(99% 0 0);
+
+    /* Typography */
+    --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono Variable', 'Geist Variable', ui-monospace, monospace;
+
+    /* Type scale */
+    --text-xs:          0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm:          0.875rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base:        1rem;
+    --text-base--line-height: 1.5rem;
+    --text-lg:          1.125rem;
+    --text-lg--line-height: 1.75rem;
+    --text-xl:          1.25rem;
+    --text-xl--line-height: 1.75rem;
+    --text-2xl:         1.5rem;
+    --text-2xl--line-height: 2rem;
+    --text-3xl:         2rem;
+    --text-3xl--line-height: 2.25rem;
+    --text-display:     3rem;
+    --text-display--line-height: 1;
+    --text-display--letter-spacing: -0.02em;
+
+    /* Tracking */
+    --tracking-label: 0.08em;
+}
+
+/* ─── Source paths ─────────────────────────────────────────────────────────── */
+/* Tailwind 4 auto-detects most paths; these cover cross-package content that
+   lives outside the default detection scope. */
+@source "../../src/**/*.php";
+@source "../../lang/**/*.php";
+@source "../../vendor/livewire/flux/stubs/**/*.blade.php";
+@source "../../vendor/livewire/flux/src/**/*.php";
+
+/* ─── Base resets ──────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        font-family: 'Geist Variable', system-ui, -apple-system, sans-serif;
+        font-feature-settings: 'ss01', 'cv01';
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Tabular nums on all metric / numeric contexts */
+    .metric,
+    [data-metric],
+    .tabular-nums,
+    code,
+    pre {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum', 'ss01';
+    }
+
+    /* Section labels: uppercase editorial style */
+    .label-caps {
+        font-size: 0.6875rem;         /* 11px */
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+}
+
+/* ─── Component utilities ──────────────────────────────────────────────────── */
+@layer components {
+    /* Flat section separator — replaces cards for section breaks */
+    .section-divider {
+        @apply border-t border-ink-200 dark:border-ink-800 pt-6 mt-6;
+    }
+
+    /* Standard card — only for truly bounded interactive units */
+    .vitals-card {
+        @apply border border-ink-200 dark:border-ink-800 rounded-xl bg-canvas dark:bg-ink-900;
+    }
+
+    /* Navigation active left-edge indicator */
+    .nav-item-active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 60%;
+        border-radius: 0 2px 2px 0;
+        background-color: oklch(64% 0.220 12); /* accent-500 */
+    }
+}
+
+/* ─── ApexCharts theming ───────────────────────────────────────────────────── */
+/* Override ApexCharts defaults to match our ink palette */
+.apexcharts-tooltip {
+    background: oklch(18% 0.010 17) !important;  /* ink-900 */
+    color: oklch(95% 0.005 17) !important;        /* ink-100 */
+    border: 1px solid oklch(26% 0.012 17) !important; /* ink-800 */
+    border-radius: 8px !important;
+    font-family: 'Geist Variable', system-ui, sans-serif !important;
+}
+
+.apexcharts-tooltip-title {
+    background: oklch(26% 0.012 17) !important; /* ink-800 */
+    border-bottom: 1px solid oklch(35% 0.014 17) !important; /* ink-700 */
+}
+
+/* Light mode tooltip override */
+html:not(.dark) .apexcharts-tooltip {
+    background: oklch(99.2% 0.003 17) !important; /* paper */
+    color: oklch(15% 0.008 17) !important;         /* ink-900 */
+    border-color: oklch(90% 0.007 17) !important;  /* ink-200 */
+}
+
+html:not(.dark) .apexcharts-tooltip-title {
+    background: oklch(97.8% 0.005 17) !important; /* canvas */
+    border-bottom-color: oklch(90% 0.007 17) !important; /* ink-200 */
+}
+
+/* ─── Flux accent tokens — dark mode override ─────────────────────────────── */
+/* In dark mode use a lighter accent-content for better contrast on dark cards. */
+.dark {
+    --color-accent-content: var(--color-accent-400);
+}
+
+/* ─── Dark mode card elevation — Linear / Pulse aesthetic ─────────────────── */
+/* Subtle top-inset highlight for elevated dark surfaces */
+.dark .rounded-2xl[class*="bg-ink-900"],
+.dark .rounded-xl[class*="bg-ink-900"],
+.dark .rounded-2xl[class*="dark:bg-ink-900"],
+.dark .rounded-xl[class*="dark:bg-ink-900"] {
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        0 1px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Explicit utility class for manual use */
+.dark .vitals-elevated {
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+        0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ─── View transitions ─────────────────────────────────────────────────────── */
+@supports (view-transition-name: main) {
+    main {
+        view-transition-name: main;
+    }
+
+    ::view-transition-old(main),
+    ::view-transition-new(main) {
+        animation-duration: 150ms;
+        animation-timing-function: ease-out;
+    }
+}
+
+/* ─── Reduced motion ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
