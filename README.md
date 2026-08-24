@@ -1,5 +1,7 @@
 # Laravel Inventory Tracker
 
+===================================================================
+
 Laravel package for monitoring inventory metrics and warehouse KPIs.
 
 ## Overview
